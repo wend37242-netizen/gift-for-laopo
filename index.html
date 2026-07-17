@@ -1,0 +1,1540 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>老婆请拆礼物 ♥</title>
+  <style>
+    :root{
+      --bg1:#fff8fb;
+      --bg2:#ffeef5;
+      --bg3:#ffd9e8;
+      --text:#5f3146;
+      --title:#b14672;
+      --accent:#ff7aa8;
+      --card:rgba(255,255,255,.78);
+      --shadow:0 18px 50px rgba(177,70,114,.14);
+      --border:rgba(255,255,255,.8);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at 15% 20%, rgba(255,255,255,.9) 0, rgba(255,255,255,0) 25%),
+        radial-gradient(circle at 85% 0%, rgba(255,190,214,.55) 0, rgba(255,190,214,0) 22%),
+        linear-gradient(160deg, var(--bg1), var(--bg2) 42%, var(--bg3) 100%);
+      min-height:100vh;
+      overflow-x:hidden;
+    }
+    body::before, body::after{
+      content:"";
+      position:fixed;
+      width:280px;
+      height:280px;
+      border-radius:50%;
+      filter:blur(50px);
+      z-index:0;
+      opacity:.45;
+      pointer-events:none;
+    }
+    body::before{left:-70px; top:120px; background:#ffd5e5;}
+    body::after{right:-60px; bottom:80px; background:#ffe8f1;}
+    .hearts{
+      position:fixed;
+      inset:0;
+      overflow:hidden;
+      pointer-events:none;
+      z-index:0;
+    }
+    .heart{
+      position:absolute;
+      bottom:-30px;
+      color:rgba(255,122,168,.25);
+      animation:floatUp linear infinite;
+      user-select:none;
+    }
+    @keyframes floatUp{
+      from{transform:translateY(0) scale(.9) rotate(0deg); opacity:0}
+      10%{opacity:1}
+      to{transform:translateY(-120vh) scale(1.3) rotate(20deg); opacity:0}
+    }
+
+    .cover{
+      position:fixed;
+      inset:0;
+      z-index:20;
+      display:grid;
+      place-items:center;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255,255,255,.7), rgba(255,255,255,0) 30%),
+        linear-gradient(180deg, rgba(255,244,248,.96), rgba(255,233,241,.97));
+      transition:opacity 1s ease, visibility 1s ease;
+    }
+    .cover.hidden{opacity:0;visibility:hidden}
+    .cover-card{
+      width:min(92vw, 560px);
+      padding:20px 18px 24px;
+      text-align:center;
+      border-radius:32px;
+      background:rgba(255,255,255,.68);
+      border:1px solid rgba(255,255,255,.84);
+      backdrop-filter:blur(16px);
+      box-shadow:0 25px 60px rgba(177,70,114,.16);
+    }
+    .cover-badge{
+      display:inline-block;
+      padding:7px 14px;
+      border-radius:999px;
+      background:rgba(255,255,255,.88);
+      color:#b14672;
+      font-size:14px;
+      letter-spacing:1px;
+      margin-bottom:12px;
+    }
+    .gift-scene{
+      position:relative;
+      width:220px;
+      height:210px;
+      margin:10px auto 14px;
+    }
+    .gift-burst{
+      position:absolute;
+      inset:0;
+      display:grid;
+      place-items:center;
+      pointer-events:none;
+    }
+    .gift-burst span{
+      position:absolute;
+      font-size:24px;
+      opacity:0;
+      transform:translateY(0) scale(.6);
+      transition:all .9s ease;
+    }
+    .gift-box.opened + .gift-burst span{opacity:1}
+    .gift-box.opened + .gift-burst span:nth-child(1){transform:translate(-86px,-68px) scale(1.2); transition-delay:.08s}
+    .gift-box.opened + .gift-burst span:nth-child(2){transform:translate(84px,-74px) scale(1.1); transition-delay:.14s}
+    .gift-box.opened + .gift-burst span:nth-child(3){transform:translate(-98px,18px) scale(1.1); transition-delay:.20s}
+    .gift-box.opened + .gift-burst span:nth-child(4){transform:translate(96px,14px) scale(1.05); transition-delay:.26s}
+    .gift-box.opened + .gift-burst span:nth-child(5){transform:translate(-18px,-96px) scale(1.15); transition-delay:.32s}
+    .gift-box{
+      position:absolute;
+      left:50%;
+      top:50%;
+      width:180px;
+      height:140px;
+      transform:translate(-50%,-30%);
+      cursor:pointer;
+    }
+    .gift-lid{
+      position:absolute;
+      left:0;
+      top:8px;
+      width:180px;
+      height:40px;
+      background:linear-gradient(180deg, #ff9ec0, #ff7ba8);
+      border-radius:14px;
+      box-shadow:0 12px 20px rgba(255,122,168,.24);
+      transform-origin:left center;
+      transition:transform .9s cubic-bezier(.22,.8,.2,1), top .9s ease;
+    }
+    .gift-lid::before,.gift-lid::after{
+      content:"";
+      position:absolute;
+      top:0;
+      bottom:0;
+      margin:auto;
+      width:18px;
+      height:40px;
+      background:linear-gradient(180deg, #fff0f5, #ffe1eb);
+      left:81px;
+      border-radius:8px;
+    }
+    .gift-lid::after{
+      width:100%;
+      height:16px;
+      left:0;
+      top:12px;
+      border-radius:8px;
+    }
+    .gift-base{
+      position:absolute;
+      left:0;
+      bottom:0;
+      width:180px;
+      height:112px;
+      background:linear-gradient(180deg, #ffb5cf, #ff8eb6);
+      border-radius:0 0 22px 22px;
+      overflow:hidden;
+      box-shadow:0 16px 28px rgba(177,70,114,.16);
+    }
+    .gift-base::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      margin:auto;
+      width:20px;
+      height:100%;
+      background:linear-gradient(180deg, #fff3f7, #ffe6ef);
+    }
+    .gift-base::after{
+      content:"";
+      position:absolute;
+      left:0;
+      right:0;
+      top:42px;
+      margin:auto;
+      width:100%;
+      height:18px;
+      background:linear-gradient(180deg, #fff3f7, #ffe6ef);
+    }
+    .gift-shadow{
+      position:absolute;
+      left:50%;
+      bottom:4px;
+      width:170px;
+      height:24px;
+      background:rgba(177,70,114,.12);
+      filter:blur(12px);
+      border-radius:50%;
+      transform:translateX(-50%);
+    }
+    .gift-box.opened .gift-lid{
+      top:-26px;
+      transform:rotate(-26deg) translateX(-18px);
+    }
+    .cover h1{
+      margin:0;
+      color:var(--title);
+      font-size:clamp(28px, 7vw, 42px);
+      line-height:1.15;
+    }
+    .cover p{
+      margin:14px auto 0;
+      max-width:390px;
+      line-height:1.9;
+      color:#7d4b61;
+      font-size:16px;
+    }
+    .open-btn{
+      border:none;
+      margin-top:18px;
+      padding:14px 24px;
+      border-radius:999px;
+      background:linear-gradient(180deg, #ff8ab3, #ff6b9e);
+      color:#fff;
+      font-size:16px;
+      cursor:pointer;
+      box-shadow:0 14px 30px rgba(255,107,158,.28);
+      transition:transform .2s ease, opacity .2s ease;
+    }
+    .open-btn:hover{transform:translateY(-2px)}
+    .cover-note{
+      margin-top:10px;
+      font-size:13px;
+      color:#a26680;
+    }
+
+    .wrap{
+      position:relative;
+      z-index:1;
+      width:min(1040px, calc(100% - 32px));
+      margin:0 auto;
+      padding:24px 0 60px;
+      opacity:0;
+      transform:translateY(16px);
+      transition:opacity 1.1s ease, transform 1.1s ease;
+    }
+    .wrap.revealed{opacity:1;transform:none}
+    .hero{
+      min-height:88vh;
+      display:grid;
+      place-items:center;
+      text-align:center;
+      padding:36px 0 28px;
+    }
+    .glass{
+      background:var(--card);
+      border:1px solid var(--border);
+      backdrop-filter:blur(14px);
+      -webkit-backdrop-filter:blur(14px);
+      box-shadow:var(--shadow);
+      border-radius:28px;
+    }
+    .hero-card{
+      width:min(860px, 100%);
+      padding:38px 24px 30px;
+      position:relative;
+      overflow:hidden;
+    }
+    .hero-card::before{
+      content:"";
+      position:absolute;
+      inset:auto -40px -70px auto;
+      width:220px;
+      height:220px;
+      background:radial-gradient(circle, rgba(255,183,207,.85), rgba(255,183,207,0) 68%);
+      pointer-events:none;
+    }
+    .tag{
+      display:inline-block;
+      padding:8px 14px;
+      border-radius:999px;
+      background:rgba(255,255,255,.78);
+      color:var(--title);
+      letter-spacing:1px;
+      font-size:14px;
+      margin-bottom:16px;
+      box-shadow:0 8px 24px rgba(177,70,114,.08);
+    }
+    .hero h1{
+      margin:0;
+      color:var(--title);
+      font-size:clamp(32px, 8vw, 66px);
+      line-height:1.08;
+      letter-spacing:1px;
+    }
+    .subtitle{
+      margin:18px auto 0;
+      max-width:720px;
+      font-size:18px;
+      line-height:1.9;
+      color:#78445a;
+    }
+    .names{
+      margin-top:20px;
+      font-size:20px;
+      color:#9b5978;
+      letter-spacing:2px;
+    }
+    .metrics{
+      display:grid;
+      grid-template-columns:repeat(3, 1fr);
+      gap:14px;
+      margin-top:28px;
+    }
+    .metric{
+      background:rgba(255,255,255,.78);
+      border-radius:20px;
+      padding:18px 10px;
+      box-shadow:0 8px 24px rgba(177,70,114,.07);
+    }
+    .metric strong{
+      display:block;
+      font-size:clamp(24px,5vw,36px);
+      color:var(--title);
+      margin-bottom:6px;
+    }
+    .metric span{
+      font-size:14px;
+      color:#8d6075;
+    }
+    .scroll-tip{
+      margin-top:26px;
+      color:#a45c7e;
+      font-size:14px;
+    }
+
+    section{margin-top:24px}
+    .section-card{padding:26px 22px}
+    h2{
+      margin:0 0 14px;
+      font-size:28px;
+      color:var(--title);
+    }
+    .lead{
+      margin:0;
+      font-size:16px;
+      line-height:1.95;
+      white-space:pre-line;
+    }
+
+    .gallery-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:16px;
+      margin-top:16px;
+    }
+    .photo-card{
+      background:rgba(255,255,255,.75);
+      border:1px solid rgba(255,255,255,.8);
+      border-radius:22px;
+      overflow:hidden;
+      box-shadow:0 12px 28px rgba(177,70,114,.08);
+      transition:transform .25s ease;
+    }
+    .photo-card:hover{transform:translateY(-4px)}
+    .photo-card img{
+      width:100%;
+      height:260px;
+      object-fit:cover;
+      display:block;
+      background:#f7dce7;
+    }
+    .photo-caption{
+      padding:12px 14px 14px;
+      line-height:1.8;
+      color:#8c5570;
+      font-size:14px;
+    }
+    .photo-card.with-clue{position:relative}
+
+    .voice-clue{
+      border:none;
+      cursor:pointer;
+      transition:transform .2s ease, box-shadow .2s ease, background .2s ease, color .2s ease;
+      position:relative;
+    }
+    .voice-clue:hover{transform:translateY(-2px)}
+    .voice-clue.playing{
+      background:linear-gradient(180deg, #ff97bb, #ff6e9f) !important;
+      color:#fff !important;
+      box-shadow:0 12px 26px rgba(255,110,159,.28) !important;
+    }
+    .voice-clue.photo{
+      position:absolute;
+      right:12px;
+      top:12px;
+      padding:8px 12px;
+      border-radius:999px;
+      background:rgba(255,255,255,.92);
+      color:#b24e77;
+      box-shadow:0 10px 20px rgba(177,70,114,.12);
+      font-size:13px;
+    }
+    .voice-clue.photo::after{content:"📷";margin-left:6px;font-size:12px}
+    .section-clue-row{
+      display:flex;
+      justify-content:flex-end;
+      margin-top:14px;
+    }
+    .voice-clue.stamp{
+      padding:10px 14px;
+      border-radius:14px;
+      background:linear-gradient(180deg, #fff8fb, #ffeef4);
+      color:#af547b;
+      border:1px dashed rgba(177,70,114,.28);
+      font-size:13px;
+      letter-spacing:1px;
+      box-shadow:0 8px 18px rgba(177,70,114,.08);
+    }
+    .voice-clue.stamp::before{content:"✦";margin-right:6px;color:#ff7aa8}
+    .voice-clue.heartchip{
+      padding:10px 16px;
+      border-radius:999px;
+      background:rgba(255,255,255,.9);
+      color:#b24d77;
+      box-shadow:0 10px 22px rgba(177,70,114,.1);
+      font-size:13px;
+    }
+    .voice-clue.heartchip::before{content:"♥";margin-right:6px;color:#ff6e9f}
+    .blindbox-clue-wrap{
+      display:flex;
+      justify-content:center;
+      margin-top:16px;
+    }
+    .voice-clue.tag{
+      padding:12px 16px;
+      border-radius:16px;
+      background:linear-gradient(180deg, #fff8fb, #ffe7f0);
+      color:#aa4a73;
+      border:1px solid rgba(255,255,255,.82);
+      box-shadow:0 10px 24px rgba(177,70,114,.1);
+      font-size:14px;
+      position:relative;
+    }
+    .voice-clue.tag::before{
+      content:"";
+      position:absolute;
+      left:10px;
+      top:50%;
+      transform:translateY(-50%);
+      width:8px;
+      height:8px;
+      border-radius:50%;
+      background:#ff89b1;
+      box-shadow:0 0 0 3px rgba(255,137,177,.18);
+    }
+    .voice-clue.tag span{margin-left:12px;display:inline-block}
+    .voice-clue.final{
+      margin-top:18px;
+      padding:12px 18px;
+      border-radius:999px;
+      background:rgba(255,255,255,.92);
+      color:#b24c76;
+      box-shadow:0 12px 24px rgba(177,70,114,.1);
+      font-size:14px;
+    }
+    .voice-clue.final::before{content:"💌";margin-right:8px}
+
+    .envelope-intro{margin-bottom:14px}
+    .envelope-grid{
+      display:grid;
+      gap:18px;
+      margin-top:16px;
+    }
+    .story-grid,.moment-grid,.words-grid{
+      max-width:860px;
+      margin-left:auto;
+      margin-right:auto;
+      grid-template-columns:1fr;
+    }
+
+    .love-envelope{
+      position:relative;
+      min-height:220px;
+      cursor:pointer;
+      perspective:1200px;
+    }
+    .love-envelope.long{min-height:250px}
+    .love-envelope.medium{min-height:220px}
+    .story-grid .love-envelope.long{min-height:380px}
+    .moment-grid .love-envelope.long{min-height:620px}
+    .words-grid .love-envelope.long{min-height:420px}
+    .words-grid .love-envelope.medium{min-height:260px}
+    .love-envelope .inner{
+      position:relative;
+      width:100%;
+      min-height:inherit;
+      height:100%;
+      transform-style:preserve-3d;
+      transition:transform .8s cubic-bezier(.22,.8,.2,1);
+    }
+    .love-envelope.open .inner{transform:rotateY(180deg)}
+    .love-envelope .front,
+    .love-envelope .back{
+      position:absolute;
+      inset:0;
+      backface-visibility:hidden;
+      border-radius:24px;
+      overflow:hidden;
+      box-shadow:0 14px 34px rgba(177,70,114,.1);
+      border:1px solid rgba(255,255,255,.82);
+    }
+    .love-envelope .front{
+      background:linear-gradient(180deg, #fff7fa, #ffe9f1);
+      display:flex;
+      align-items:flex-end;
+      justify-content:center;
+      text-align:center;
+      padding:18px;
+    }
+    .love-envelope .front::after{
+      content:"";
+      position:absolute;
+      left:0;
+      right:0;
+      bottom:0;
+      height:58%;
+      background:linear-gradient(180deg, rgba(255,255,255,.2), rgba(255,255,255,.62));
+      clip-path:polygon(0 0, 50% 38%, 100% 0, 100% 100%, 0 100%);
+    }
+    .love-envelope .flap{
+      position:absolute;
+      left:0;
+      right:0;
+      top:0;
+      width:100%;
+      height:96px;
+      background:linear-gradient(180deg, #ff9fbe, #ff88b1);
+      clip-path:polygon(0 0, 100% 0, 50% 84%);
+      transform-origin:top center;
+      transition:transform .7s ease;
+      box-shadow:0 8px 18px rgba(255,122,168,.12);
+      z-index:2;
+    }
+    .love-envelope.open .flap{transform:rotateX(180deg)}
+    .love-envelope .seal{
+      position:absolute;
+      left:50%;
+      top:74px;
+      transform:translateX(-50%);
+      width:46px;
+      height:46px;
+      border-radius:50%;
+      background:linear-gradient(180deg, #ff7cab, #ff5d96);
+      color:#fff;
+      display:grid;
+      place-items:center;
+      font-size:16px;
+      box-shadow:0 8px 18px rgba(255,93,150,.26);
+      z-index:3;
+    }
+    .love-envelope .stamp{
+      position:absolute;
+      right:14px;
+      top:14px;
+      padding:6px 8px;
+      border:1px dashed rgba(177,70,114,.24);
+      border-radius:8px;
+      color:#b05a7f;
+      font-size:12px;
+      background:rgba(255,255,255,.55);
+      z-index:3;
+    }
+    .love-envelope .front-text{
+      position:relative;
+      z-index:3;
+      padding:0 8px 14px;
+      font-size:17px;
+      line-height:1.9;
+      color:#8b5470;
+      max-width:440px;
+    }
+    .love-envelope .back{
+      transform:rotateY(180deg);
+      background:linear-gradient(180deg, #ffffff, #fff7fa);
+      padding:26px 24px;
+      display:block;
+      text-align:left;
+      color:#934d6d;
+      line-height:2.05;
+      font-size:18px;
+      white-space:pre-line;
+      overflow-y:auto;
+      overflow-x:hidden;
+      -webkit-overflow-scrolling:touch;
+      scrollbar-width:thin;
+      scrollbar-color:rgba(255,122,168,.55) rgba(255,255,255,.55);
+    }
+    .love-envelope .back::-webkit-scrollbar{
+      width:8px;
+    }
+    .love-envelope .back::-webkit-scrollbar-track{
+      background:rgba(255,255,255,.5);
+      border-radius:999px;
+    }
+    .love-envelope .back::-webkit-scrollbar-thumb{
+      background:linear-gradient(180deg, rgba(255,151,187,.95), rgba(255,110,159,.95));
+      border-radius:999px;
+    }
+
+    .blindbox-grid{
+      display:grid;
+      grid-template-columns:repeat(2, 1fr);
+      gap:18px;
+      margin-top:16px;
+    }
+    .blindbox{
+      position:relative;
+      min-height:300px;
+    }
+    .blindbox .inner{
+      position:relative;
+      width:100%;
+      height:100%;
+      min-height:inherit;
+      transform-style:preserve-3d;
+      transition:transform .85s cubic-bezier(.22,.8,.2,1);
+    }
+    .blindbox.open .inner{transform:rotateY(180deg)}
+    .blindbox .front,.blindbox .back{
+      position:absolute;
+      inset:0;
+      border-radius:24px;
+      backface-visibility:hidden;
+      border:1px solid rgba(255,255,255,.82);
+      box-shadow:0 14px 34px rgba(177,70,114,.1);
+      overflow:hidden;
+    }
+    .blindbox .front{
+      background:linear-gradient(180deg, #fff7fa, #ffe7f0);
+      display:grid;
+      place-items:center;
+      text-align:center;
+      padding:20px;
+    }
+    .blindbox .ribbon-v,.blindbox .ribbon-h{
+      position:absolute;
+      background:linear-gradient(180deg, #ff8fb6, #ff6f9f);
+      z-index:1;
+    }
+    .blindbox .ribbon-v{width:18px;height:100%;left:50%;top:0;transform:translateX(-50%)}
+    .blindbox .ribbon-h{height:18px;width:100%;left:0;top:50%;transform:translateY(-50%)}
+    .blindbox .bow{
+      position:absolute;
+      top:50%;
+      left:50%;
+      transform:translate(-50%,-50%);
+      width:74px;
+      height:40px;
+      z-index:2;
+    }
+    .blindbox .bow::before,.blindbox .bow::after{
+      content:"";
+      position:absolute;
+      top:0;
+      width:34px;
+      height:28px;
+      border:6px solid #ff6f9f;
+      border-radius:50% 50% 50% 0;
+      background:rgba(255,255,255,.35);
+    }
+    .blindbox .bow::before{left:0;transform:rotate(-18deg)}
+    .blindbox .bow::after{right:0;transform:scaleX(-1) rotate(-18deg)}
+    .blindbox .knot{
+      position:absolute;
+      left:50%;
+      top:11px;
+      transform:translateX(-50%);
+      width:18px;
+      height:18px;
+      background:#ff5f96;
+      border-radius:50%;
+      z-index:3;
+    }
+    .blindbox .front-text{
+      position:absolute;
+      left:50%;
+      top:50%;
+      transform:translate(-50%,-50%);
+      width:min(82%, 280px);
+      z-index:4;
+      color:#a34d75;
+      line-height:1.7;
+      font-size:17px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      gap:12px;
+    }
+    .blindbox .box-title{
+      font-size:22px;
+      font-weight:700;
+      letter-spacing:1px;
+      line-height:1.2;
+    }
+    .blindbox .back{
+      transform:rotateY(180deg);
+      background:linear-gradient(180deg, #ffffff, #fff6fa);
+      padding:24px 22px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:left;
+      color:#914d6c;
+      line-height:2;
+      font-size:17px;
+      white-space:pre-line;
+    }
+    .lock-panel{
+      position:relative;
+      z-index:4;
+      background:rgba(255,255,255,.9);
+      border:1px solid rgba(255,255,255,.92);
+      box-shadow:0 12px 28px rgba(177,70,114,.1);
+      border-radius:20px;
+      padding:16px 14px 14px;
+      display:grid;
+      gap:10px;
+      width:100%;
+      max-width:280px;
+    }
+    .lock-input{
+      width:100%;
+      border:none;
+      border-radius:12px;
+      padding:12px 14px;
+      background:#fff;
+      color:#8f5370;
+      font-size:15px;
+      outline:none;
+      box-shadow:inset 0 0 0 1px rgba(177,70,114,.12);
+      text-align:center;
+      letter-spacing:1px;
+    }
+    .lock-btn{
+      border:none;
+      padding:10px 14px;
+      border-radius:12px;
+      background:linear-gradient(180deg, #ff94b9, #ff719f);
+      color:#fff;
+      font-size:14px;
+      cursor:pointer;
+      box-shadow:0 10px 20px rgba(255,113,159,.22);
+    }
+    .lock-hint{
+      font-size:12px;
+      color:#c05d84;
+      min-height:1.2em;
+    }
+    .lock-badge{
+      position:absolute;
+      right:14px;
+      top:14px;
+      z-index:4;
+      background:rgba(255,255,255,.92);
+      color:#b34f77;
+      font-size:12px;
+      padding:6px 10px;
+      border-radius:999px;
+      box-shadow:0 8px 18px rgba(177,70,114,.1);
+    }
+
+    .promise-grid{
+      display:grid;
+      grid-template-columns:repeat(2, 1fr);
+      gap:16px;
+      margin-top:14px;
+    }
+    .promise{
+      border-radius:22px;
+      padding:18px;
+      background:linear-gradient(180deg, rgba(255,255,255,.86), rgba(255,244,248,.92));
+      border:1px solid rgba(255,255,255,.85);
+      box-shadow:0 8px 24px rgba(177,70,114,.05);
+    }
+    .promise strong{
+      display:block;
+      margin-bottom:8px;
+      color:#a3426b;
+      font-size:17px;
+    }
+    .space-list{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:14px;
+      margin-top:16px;
+    }
+    .space{
+      min-height:120px;
+      border:1.5px dashed rgba(177,70,114,.22);
+      border-radius:18px;
+      padding:18px 14px;
+      background:rgba(255,255,255,.45);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      color:#a26b82;
+      line-height:1.8;
+    }
+
+    .music-dock{
+      position:fixed;
+      right:18px;
+      bottom:18px;
+      z-index:18;
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+    .music-btn,.next-btn,.egg-btn{border:none;cursor:pointer}
+    .music-btn{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      padding:10px 16px 10px 10px;
+      border-radius:999px;
+      background:rgba(255,255,255,.88);
+      color:#a1456d;
+      box-shadow:0 16px 32px rgba(177,70,114,.18);
+      border:1px solid rgba(255,255,255,.85);
+      backdrop-filter:blur(10px);
+      -webkit-backdrop-filter:blur(10px);
+      transition:transform .2s ease, background .2s ease, color .2s ease;
+    }
+    .music-btn:hover,.next-btn:hover,.egg-btn:hover{transform:translateY(-2px)}
+    .music-btn.playing{
+      background:linear-gradient(180deg, #ff95ba, #ff73a4);
+      color:#fff;
+    }
+    .record{
+      width:48px;
+      height:48px;
+      border-radius:50%;
+      position:relative;
+      flex:0 0 48px;
+      background:
+        radial-gradient(circle at center, #ffd7e5 0 4px, #ffffff 4px 7px, #2b2030 7px 9px, #111 9px 100%);
+      box-shadow:
+        inset 0 0 0 2px rgba(255,255,255,.12),
+        inset 0 0 0 8px rgba(255,255,255,.03),
+        0 8px 16px rgba(0,0,0,.14);
+    }
+    .record::before,.record::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      margin:auto;
+      border-radius:50%;
+    }
+    .record::before{width:34px;height:34px;border:1px solid rgba(255,255,255,.08)}
+    .record::after{width:18px;height:18px;background:linear-gradient(180deg, #ffb8d0, #ff83b0);box-shadow:0 0 0 3px rgba(255,255,255,.18)}
+    .record-shine{
+      position:absolute;
+      inset:6px auto auto 9px;
+      width:12px;
+      height:12px;
+      border-radius:50%;
+      background:rgba(255,255,255,.24);
+      filter:blur(.5px);
+    }
+    .music-btn.playing .record{animation:spinRecord 3.8s linear infinite}
+    @keyframes spinRecord{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+    .music-meta{
+      display:flex;
+      flex-direction:column;
+      align-items:flex-start;
+      line-height:1.2;
+    }
+    .music-main{font-size:14px;font-weight:700}
+    .music-sub{font-size:12px;opacity:.82;max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .next-btn,.egg-btn{
+      width:44px;
+      height:44px;
+      border-radius:50%;
+      background:rgba(255,255,255,.88);
+      color:#b04d76;
+      box-shadow:0 14px 28px rgba(177,70,114,.16);
+      border:1px solid rgba(255,255,255,.85);
+      backdrop-filter:blur(10px);
+      -webkit-backdrop-filter:blur(10px);
+      font-size:18px;
+      transition:transform .2s ease, background .2s ease;
+    }
+
+    .egg-tip{
+      text-align:center;
+      margin-top:20px;
+      color:#b57a90;
+      font-size:13px;
+    }
+    .egg-link{
+      display:inline-block;
+      margin-left:6px;
+      color:#d16490;
+      text-decoration:none;
+      border-bottom:1px dashed rgba(209,100,144,.45);
+      cursor:pointer;
+    }
+
+    .egg-modal{
+      position:fixed;
+      inset:0;
+      display:none;
+      place-items:center;
+      z-index:30;
+      background:rgba(98,43,69,.25);
+      backdrop-filter:blur(8px);
+    }
+    .egg-modal.show{display:grid}
+    .egg-card{
+      width:min(92vw, 540px);
+      padding:26px 22px;
+      border-radius:28px;
+      background:linear-gradient(180deg, rgba(255,255,255,.95), rgba(255,247,250,.95));
+      border:1px solid rgba(255,255,255,.9);
+      box-shadow:0 30px 80px rgba(98,43,69,.22);
+      text-align:center;
+      position:relative;
+      overflow:hidden;
+    }
+    .egg-card::before{
+      content:"";
+      position:absolute;
+      inset:auto -30px -40px auto;
+      width:180px;
+      height:180px;
+      background:radial-gradient(circle, rgba(255,183,207,.75), rgba(255,183,207,0) 70%);
+    }
+    .egg-card h3{
+      margin:6px 0 12px;
+      color:#b14672;
+      font-size:28px;
+    }
+    .egg-card p{
+      margin:0 auto;
+      max-width:420px;
+      line-height:2;
+      font-size:17px;
+      color:#8c5570;
+      white-space:pre-line;
+    }
+    .egg-heart{
+      font-size:38px;
+      color:#ff6e9f;
+      animation:pulseHeart 1.8s ease-in-out infinite;
+    }
+    @keyframes pulseHeart{
+      0%,100%{transform:scale(1)}
+      50%{transform:scale(1.12)}
+    }
+    .egg-close{
+      margin-top:18px;
+      padding:12px 18px;
+      border:none;
+      border-radius:999px;
+      background:linear-gradient(180deg, #ff8ab3, #ff6b9e);
+      color:#fff;
+      font-size:15px;
+      cursor:pointer;
+      box-shadow:0 12px 24px rgba(255,107,158,.22);
+    }
+
+    .footer{
+      text-align:center;
+      margin-top:20px;
+      color:#a16c82;
+      font-size:13px;
+    }
+    .typewriter{
+      display:inline-block;
+      min-height:1.3em;
+      border-right:2px solid rgba(177,70,114,.5);
+      padding-right:4px;
+      animation:blink 1s step-end infinite;
+    }
+    @keyframes blink{50%{border-color:transparent}}
+
+    @media (max-width: 920px){
+      .gallery-grid,.space-list,.promise-grid,.metrics,.blindbox-grid{grid-template-columns:1fr}
+      .photo-card img{height:240px}
+    }
+    @media (max-width: 760px){
+      .hero{min-height:auto; padding-top:18px}
+      .hero-card{padding:28px 18px 24px}
+      .subtitle{font-size:16px}
+      .section-card{padding:22px 16px}
+      h2{font-size:24px}
+      .cover-card{padding:22px 18px}
+      .gift-scene{transform:scale(.92)}
+      .love-envelope.long{min-height:290px}
+      .story-grid .love-envelope.long{min-height:430px}
+      .moment-grid .love-envelope.long{min-height:760px}
+      .words-grid .love-envelope.long{min-height:500px}
+      .words-grid .love-envelope.medium{min-height:320px}
+      .love-envelope .front-text{font-size:16px}
+      .love-envelope .back,.blindbox .back{font-size:16px; line-height:1.95; padding:22px 18px}
+      .blindbox .box-title{font-size:20px}
+      .music-dock{right:12px; bottom:12px; gap:8px}
+      .music-btn{padding:8px 12px 8px 8px}
+      .record{width:42px;height:42px;flex-basis:42px}
+      .record::before{width:30px;height:30px}
+      .record::after{width:15px;height:15px}
+      .next-btn,.egg-btn{width:40px;height:40px}
+      .music-sub{max-width:100px}
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts" id="hearts"></div>
+
+  <div class="cover" id="cover">
+    <div class="cover-card">
+      <div class="cover-badge">送给老婆的两周年礼物</div>
+      <div class="gift-scene">
+        <div class="gift-box" id="giftBox">
+          <div class="gift-lid"></div>
+          <div class="gift-base"></div>
+        </div>
+        <div class="gift-burst">
+          <span>♥</span>
+          <span>💕</span>
+          <span>✨</span>
+          <span>💗</span>
+          <span>🎀</span>
+        </div>
+        <div class="gift-shadow"></div>
+      </div>
+      <h1>老婆，纪念日快乐</h1>
+      <p>这里藏着一份只送给你的电子礼物。像拆开今晚的心意一样，点一下，把它慢慢打开。</p>
+      <button class="open-btn" id="openBtn">拆开礼物</button>
+      <div class="cover-note">从 2024 年 7 月 17 日开始，到今天，已经一起走过很多个闪闪发光的日子 ♥</div>
+    </div>
+  </div>
+
+  <div class="wrap" id="mainWrap">
+    <section class="hero">
+      <div class="hero-card glass">
+        <div class="tag">送给我最爱的老婆</div>
+        <h1>纪念我们心动的日子</h1>
+        <div class="subtitle">
+          <span id="typed" class="typewriter"></span>
+        </div>
+        <div class="names">亲爱的宝贝儿 × 老婆</div>
+        <div class="metrics">
+          <div class="metric">
+            <strong id="daysTogether">730</strong>
+            <span>一起走过的天数</span>
+          </div>
+          <div class="metric">
+            <strong>2024.07.17</strong>
+            <span>我们正式开始的日子</span>
+          </div>
+          <div class="metric">
+            <strong id="annivLabel">2 周年</strong>
+            <span>属于我们的纪念坐标</span>
+          </div>
+        </div>
+        <div class="scroll-tip">向下滑动，一封一封拆开我们的故事和心意 ♥</div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-card glass">
+        <h2>先把我们的照片摆出来</h2>
+        <p class="lead">想了想，最适合放在最前面的，还是我们一起留下来的样子。很多话还没说出口，但只要看到这些照片，我就会想起那时的你、那时的我，还有那时心里满满的喜欢。</p>
+        <div class="gallery-grid">
+          <div class="photo-card with-clue">
+            <button class="voice-clue photo" data-voice="录音/第一段.mp3" type="button">第一声心动</button>
+            <img src="照片/07265dbd8ad784537caab25e3c596128.jpg" alt="我们的照片1" loading="lazy" decoding="async" />
+            <div class="photo-caption">这一张，我想把它叫做：把喜欢留在了画面里。</div>
+          </div>
+          <div class="photo-card">
+            <img src="照片/0cd15823f44652c0759a9a84b8de8ac0.jpg" alt="我们的照片2" loading="lazy" decoding="async" />
+            <div class="photo-caption">每次看到你，我都还是会像最开始那样心动。</div>
+          </div>
+          <div class="photo-card">
+            <img src="照片/1963d434207a67c2c058655c06d7f9f9.jpg" alt="我们的照片3" loading="lazy" decoding="async" />
+            <div class="photo-caption">谢谢这些瞬间，替我们记住了很多温柔。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-card glass">
+        <h2>故事开始的地方</h2>
+        <div class="envelope-grid story-grid">
+          <div class="love-envelope medium"><div class="inner"><div class="front"><div class="flap"></div><div class="seal">♥</div><div class="stamp">BEGIN</div><div class="front-text">第一封信：关于我们相遇的那个夏天</div></div><div class="back">我们的相识是在那个夏天，一个又瘦又黑、有点小聪明的男孩，和一个可爱、干净、爱发呆的女孩，在同一所中学相遇了，也成为了同学。</div></div></div>
+          <div class="love-envelope long"><div class="inner"><div class="front"><div class="flap"></div><div class="seal">♥</div><div class="stamp">MEMORY</div><div class="front-text">第二封信：关于学生时代留下的印记</div></div><div class="back">那时的我们都不会想到，十年后的某一天，会成为彼此最重要的人。我们做过短暂的同桌，我给你讲过题，和你拌过嘴，也和你嬉戏打闹过。虽然真正相处的时间很短，可正是那一点点片段，为后来的我们留下了一抹温柔的印记。</div></div></div>
+          <div class="love-envelope long"><div class="inner"><div class="front"><div class="flap"></div><div class="seal">♥</div><div class="stamp">DESTINY</div><div class="front-text">第三封信：关于后来没有走散的缘分</div></div><div class="back">后来毕业了，我们也有过联系，一起吃过几顿饭。感情也许还没真正靠近，但缘分并没有让我们走散。直到大学的某一天，很少记录生活的你发了一条朋友圈，我的几句评论，又悄悄拉近了我们之间的距离。从那一刻起，命运的齿轮像是真的开始转动了。</div></div></div>
+          <div class="love-envelope long"><div class="inner"><div class="front"><div class="flap"></div><div class="seal">♥</div><div class="stamp">HEART</div><div class="front-text">第四封信：关于我怎么一点点喜欢上你</div></div><div class="back">我们开始聊天，开始熟络，开始一点点看见彼此。慢慢地，我发现你真诚、善良、可爱、有活力，而且对我很好。我看见了你身上始终没有改变的那份单纯，也看见了你长大后的温柔与腼腆。于是我开始喜欢你，开始认真地想象，未来的漫长余生里，如果能一直有你，该有多好。</div></div></div>
+          <div class="love-envelope long"><div class="inner"><div class="front"><div class="flap"></div><div class="seal">♥</div><div class="stamp">CONFESS</div><div class="front-text">第五封信：关于那次来不及筹划的表白</div></div><div class="back">后来，我鼓起勇气，像冲锋一样急切地向你表白。来不及筹划，也等不到见面，只想立刻告诉你，我喜欢你。幸运的是，你答应了。就这样，我们开始了属于我们的爱情。夜色容易让人冲动，但爱情有时候，本来就需要一点勇敢的冲动。</div></div></div>
+        </div>
+        <div class="section-clue-row">
+          <button class="voice-clue stamp" data-voice="录音/第二段.mp3" type="button">第二句想你</button>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-card glass">
+        <h2>那些让我反复想起的瞬间</h2>
+        <div class="envelope-grid moment-grid">
+          <div class="love-envelope long"><div class="inner"><div class="front"><div class="flap"></div><div class="seal">01</div><div class="stamp">FIRST</div><div class="front-text">第一次见面后的怦然心动</div></div><div class="back">宝贝，还记得我们表白后第一次见面吗？那时候你特别腼腆，我心里却满是激动。我们一起吃了饭，我第一次牵起你的手，第一次把你拥进怀里。望着眼前这个让我心动的你，我满心欢喜，忍不住吻了你。
+
+你的唇绵绵的，身上香香的，一切都让我深深陶醉。我能察觉到你当时的尴尬和慌张，但正是这些青涩又可爱的瞬间，让我们的感情快速升温，也从那天起，我们真正开始了专属于我们的爱情长跑。</div></div></div>
+          <div class="love-envelope long"><div class="inner"><div class="front"><div class="flap"></div><div class="seal">02</div><div class="stamp">MISS YOU</div><div class="front-text">每一次奔向我的你</div></div><div class="back">你身上有独属于你的特别香味，我特别喜欢闻。每次和你相拥，我都格外陶醉。我也时常想起我们偷偷见面的一幕幕，在那条空旷的路上，看着你向我跑来，我突然觉得，这世界上最幸福的事，原来真的可以这么简单。
+
+你的小心翼翼、慌慌张张和奋不顾身，都让我铭记于心。那些画面我到现在都记得很清楚，也正是因为这些瞬间，我越来越确定，你就是我要认真珍惜一辈子的人。</div></div></div>
+          <div class="love-envelope long"><div class="inner"><div class="front"><div class="flap"></div><div class="seal">03</div><div class="stamp">POWER</div><div class="front-text">在我最需要力量的时候</div></div><div class="back">在我即将迈入考场、为前途奔波奋斗的时候，是你陪在我的身边。那是一种很难形容的心安。你的忙碌、你的焦急、你的陪伴，都是我源源不断的动力。
+
+我很幸运，在关键的时候有你的陪伴；在我落榜失败、临门一脚却掉下高台的时候，也是你给了我重新再来的勇气。你的鼓励和不离不弃，一直都让我觉得，你就是我的福星。虽然现在的我还会为前途奔波、为未来努力，还会面临各种各样的考试，但我不害怕，因为我知道，有你在。</div></div></div>
+        </div>
+        <div class="section-clue-row">
+          <button class="voice-clue heartchip" data-voice="录音/第三段.mp3" type="button">偷偷留给你的声音</button>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-card glass">
+        <h2>未来盲盒</h2>
+        <div class="blindbox-grid">
+          <div class="blindbox locked" data-password="65823">
+            <div class="lock-badge">密码盒 01</div>
+            <div class="inner">
+              <div class="front">
+                <div class="ribbon-v"></div><div class="ribbon-h"></div><div class="bow"></div><div class="knot"></div>
+                <div class="front-text">
+                  <div class="box-title">盲盒一</div>
+                  <div class="lock-panel">
+                    <input class="lock-input" type="password" placeholder="请输入密码" />
+                    <button class="lock-btn" type="button">解锁这个盲盒</button>
+                    <div class="lock-hint"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="back">我想带你去一场旅行。不是简单换个地方，而是和你一起出发、一起看风景、一起在陌生的地方留下只属于我们的回忆。</div>
+            </div>
+          </div>
+
+          <div class="blindbox locked" data-password="25687">
+            <div class="lock-badge">密码盒 02</div>
+            <div class="inner">
+              <div class="front">
+                <div class="ribbon-v"></div><div class="ribbon-h"></div><div class="bow"></div><div class="knot"></div>
+                <div class="front-text">
+                  <div class="box-title">盲盒二</div>
+                  <div class="lock-panel">
+                    <input class="lock-input" type="password" placeholder="请输入密码" />
+                    <button class="lock-btn" type="button">解锁这个盲盒</button>
+                    <div class="lock-hint"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="back">我想认真给你做一顿饭，不是随便对付一下，而是把想做给你的菜一道一道准备好，让你坐着等我，把这份偏爱端到你面前。</div>
+            </div>
+          </div>
+
+          <div class="blindbox locked" data-password="54862">
+            <div class="lock-badge">密码盒 03</div>
+            <div class="inner">
+              <div class="front">
+                <div class="ribbon-v"></div><div class="ribbon-h"></div><div class="bow"></div><div class="knot"></div>
+                <div class="front-text">
+                  <div class="box-title">盲盒三</div>
+                  <div class="lock-panel">
+                    <input class="lock-input" type="password" placeholder="请输入密码" />
+                    <button class="lock-btn" type="button">解锁这个盲盒</button>
+                    <div class="lock-hint"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="back">我想送你一身漂亮的衣服。不是因为你缺什么，而是因为我想看你穿上它的时候，眼睛亮亮的、开开心心地站在我面前。</div>
+            </div>
+          </div>
+
+          <div class="blindbox locked" data-password="64582">
+            <div class="lock-badge">密码盒 04</div>
+            <div class="inner">
+              <div class="front">
+                <div class="ribbon-v"></div><div class="ribbon-h"></div><div class="bow"></div><div class="knot"></div>
+                <div class="front-text">
+                  <div class="box-title">盲盒四</div>
+                  <div class="lock-panel">
+                    <input class="lock-input" type="password" placeholder="请输入密码" />
+                    <button class="lock-btn" type="button">解锁这个盲盒</button>
+                    <div class="lock-hint"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="back">我想和你一起去看一场电影。电影演什么都没那么重要，重要的是灯光暗下来的时候，你在我身边，我可以牵着你安安静静地陪你看完。</div>
+            </div>
+          </div>
+
+          <div class="blindbox locked" data-password="21548">
+            <div class="lock-badge">密码盒 05</div>
+            <div class="inner">
+              <div class="front">
+                <div class="ribbon-v"></div><div class="ribbon-h"></div><div class="bow"></div><div class="knot"></div>
+                <div class="front-text">
+                  <div class="box-title">盲盒五</div>
+                  <div class="lock-panel">
+                    <input class="lock-input" type="password" placeholder="请输入密码" />
+                    <button class="lock-btn" type="button">解锁这个盲盒</button>
+                    <div class="lock-hint"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="back">我想送你一件首饰。它不只是一个礼物，我更希望它以后能常常陪着你，在你看到它的时候，也会想起我很认真地喜欢着你。</div>
+            </div>
+          </div>
+
+          <div class="blindbox locked" data-password="46582">
+            <div class="lock-badge">密码盒 06</div>
+            <div class="inner">
+              <div class="front">
+                <div class="ribbon-v"></div><div class="ribbon-h"></div><div class="bow"></div><div class="knot"></div>
+                <div class="front-text">
+                  <div class="box-title">盲盒六</div>
+                  <div class="lock-panel">
+                    <input class="lock-input" type="password" placeholder="请输入密码" />
+                    <button class="lock-btn" type="button">解锁这个盲盒</button>
+                    <div class="lock-hint"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="back">我想给你准备一场精心安排的烛光晚餐。不是为了形式，而是想让你在那个晚上真切感受到：我有多想认真爱你，也有多想认真和你过未来的日子。</div>
+            </div>
+          </div>
+        </div>
+        <div class="blindbox-clue-wrap">
+          <button class="voice-clue tag" data-voice="录音/第四段.mp3" type="button"><span>未来也想说给你听</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-card glass">
+        <h2>留给老婆的空白页</h2>
+        <p class="lead">有些故事，我先写到这里。剩下的三格，我想留给你。等哪一天你愿意，也把你心里的回忆写进来，让这份礼物变成我们一起完成的纪念册。</p>
+        <div class="space-list">
+          <div class="space">04<br>这里留给你写<br>你最想记住的瞬间</div>
+          <div class="space">05<br>这里留给你写<br>你最舍不得忘记的话</div>
+          <div class="space">06<br>这里留给你写<br>你心里的我们</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-card glass">
+        <h2>你最打动我的地方</h2>
+        <p class="lead">你善良、温柔，深深地爱着我，满眼都是对我的喜欢。你也许有时候会容易被身边的人和环境影响，但你始终相信我，愿意站在我这边，愿意支持我。
+
+对我来说，你是我最忠实的粉丝，也是我最坚定的支持者。你给我的从来不只是爱，还有一种让我想把未来过好的力量。因为是你，所以我更想成为一个值得依靠、值得托付的人。</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-card glass">
+        <h2>我想和你一起做到的事</h2>
+        <div class="promise-grid">
+          <div class="promise"><strong>把未来想得很长很远</strong>不管是关乎我自己，还是关乎你、关乎我们往后的生活，遇到任何难题，我都会认真梳理、反复琢磨，尽力为我们找到更好的答案。</div>
+          <div class="promise"><strong>在风雨来临前先替你挡一挡</strong>我偶尔会焦虑，也偶尔会急躁，但那不是因为我厌倦，而是因为我太想把我们的日子过好，太想替我们提前规划好出路。</div>
+          <div class="promise"><strong>一直把你放在我人生很重要的位置</strong>我满心期待，能和你相伴走完漫长余生。不是一时的新鲜，而是一次次坚定地选择你。</div>
+          <div class="promise"><strong>把平凡的日子也过成礼物</strong>我想陪你吃很多顿饭，走很多条路，拥抱很多次，在很长很长的以后，还能轻声叫你一声“老婆”。</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-card glass">
+        <h2>想对你说的话</h2>
+        <div class="envelope-grid words-grid">
+          <div class="love-envelope medium"><div class="inner"><div class="front"><div class="flap"></div><div class="seal">♥</div><div class="stamp">LETTER 1</div><div class="front-text">第一封：关于这份被你珍惜的感情</div></div><div class="back">亲爱的老婆，从相识到相知，再到我们现在建立起这样深厚的爱情，这一直都是上天赐予我的一份美好。我会牢牢守护好这份美好。</div></div></div>
+          <div class="love-envelope long"><div class="inner"><div class="front"><div class="flap"></div><div class="seal">♥</div><div class="stamp">LETTER 2</div><div class="front-text">第二封：关于我为什么总想得很远</div></div><div class="back">我本就是思虑很重的人，不管关乎我自己、关乎你，还是关乎我们往后的生活，遇到任何难题，我都会冷静理性地去梳理，反复琢磨解决的办法，也总会习惯性地把往后的日子想得很长很远。只因为我满心期待，能和你相伴走完漫长余生。</div></div></div>
+          <div class="love-envelope long"><div class="inner"><div class="front"><div class="flap"></div><div class="seal">♥</div><div class="stamp">LETTER 3</div><div class="front-text">第三封：关于那些偶尔的焦虑和急躁</div></div><div class="back">也正因为想得太多，我偶尔会焦虑不安，偶尔控制不住内心的急躁。但我希望你明白，我所有的思虑，都是在认真考量当下的难题，预判未来路上的风雨，提前为我们规划更安稳的出路。</div></div></div>
+          <div class="love-envelope medium"><div class="inner"><div class="front"><div class="flap"></div><div class="seal">♥</div><div class="stamp">LETTER 4</div><div class="front-text">第四封：关于我最想留给你的结尾</div></div><div class="back">谢谢你出现在我的生命里，谢谢你爱我、信我、陪我。以后很长的路，我们继续一起慢慢走。两周年快乐，我的老婆。♥</div></div></div>
+        </div>
+        <div style="text-align:center;">
+          <button class="voice-clue final" data-voice="录音/第五段.mp3" type="button">最后一封语音信</button>
+        </div>
+        <div class="egg-tip">最后还藏了一个小彩蛋<span class="egg-link" id="eggInline">点这里拆开</span></div>
+      </div>
+    </section>
+
+    <div class="footer">这份礼物会一直留在这里，像我们的故事一样，慢慢变长。</div>
+  </div>
+
+  <div class="music-dock">
+    <button class="music-btn" id="musicBtn" type="button">
+      <span class="record"><span class="record-shine"></span></span>
+      <span class="music-meta">
+        <span class="music-main" id="musicLabel">播放我们的歌</span>
+        <span class="music-sub" id="trackLabel">和你 - 余佳运</span>
+      </span>
+    </button>
+    <button class="next-btn" id="nextBtn" type="button" title="下一首">↻</button>
+    <button class="egg-btn" id="eggBtn" type="button" title="彩蛋">♥</button>
+    <audio id="bgm" preload="none"></audio>
+  </div>
+
+  <div class="egg-modal" id="eggModal">
+    <div class="egg-card">
+      <div class="egg-heart">♥</div>
+      <h3>给老婆的隐藏情书</h3>
+      <p>如果这份礼物只能再偷偷多藏一句话，
+那我想说的是：
+
+谢谢你愿意来到我身边，
+也谢谢你愿意把未来的一部分，
+交给我一起认真去过。
+
+今天是两周年，
+以后我还想陪你过很多很多个周年。</p>
+      <button class="egg-close" id="eggClose" type="button">收下这个彩蛋</button>
+      <audio id="voicePlayer" preload="none"></audio>
+    </div>
+  </div>
+
+  <script>
+    const startDate = new Date('2024-07-17T00:00:00+08:00');
+    const now = new Date();
+    const dayMs = 24 * 60 * 60 * 1000;
+    const days = Math.max(1, Math.floor((now - startDate) / dayMs));
+    document.getElementById('daysTogether').textContent = days;
+
+    const thisYearAnniv = new Date(now.getFullYear(), startDate.getMonth(), startDate.getDate());
+    const years = now.getFullYear() - startDate.getFullYear() - (now < thisYearAnniv ? 1 : 0);
+    document.getElementById('annivLabel').textContent = Math.max(1, years) + ' 周年';
+
+    const typedText = '从学生时代的一点点交集，到后来认真相爱，原来有些人，真的会在岁月里走回彼此身边。';
+    const typedEl = document.getElementById('typed');
+    let i = 0;
+    function typeNext(){
+      if(i <= typedText.length){
+        typedEl.textContent = typedText.slice(0, i++);
+        setTimeout(typeNext, 55);
+      }else{
+        typedEl.style.borderRight = 'none';
+      }
+    }
+
+    const hearts = document.getElementById('hearts');
+    const heartSymbols = ['♥','❤','💕','💗'];
+    for(let i = 0; i < 24; i++){
+      const span = document.createElement('span');
+      span.className = 'heart';
+      span.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+      span.style.left = Math.random() * 100 + 'vw';
+      span.style.fontSize = (16 + Math.random() * 18) + 'px';
+      span.style.animationDuration = (10 + Math.random() * 12) + 's';
+      span.style.animationDelay = (Math.random() * 10) + 's';
+      hearts.appendChild(span);
+    }
+
+    const cover = document.getElementById('cover');
+    const openBtn = document.getElementById('openBtn');
+    const wrap = document.getElementById('mainWrap');
+    const giftBox = document.getElementById('giftBox');
+    let opened = false;
+
+    function openGift(){
+      if(opened) return;
+      opened = true;
+      giftBox.classList.add('opened');
+      openBtn.disabled = true;
+      openBtn.style.opacity = '.75';
+      setTimeout(() => {
+        cover.classList.add('hidden');
+        wrap.classList.add('revealed');
+        setTimeout(typeNext, 280);
+      }, 1150);
+    }
+
+    openBtn.addEventListener('click', openGift);
+    giftBox.addEventListener('click', openGift);
+
+    document.querySelectorAll('.love-envelope').forEach(card => {
+      card.addEventListener('click', () => {
+        card.classList.toggle('open');
+      });
+    });
+
+    document.querySelectorAll('.blindbox').forEach(box => {
+      const input = box.querySelector('.lock-input');
+      const btn = box.querySelector('.lock-btn');
+      const hint = box.querySelector('.lock-hint');
+      const password = box.getAttribute('data-password');
+
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const value = (input.value || '').trim();
+        if(value === password){
+          box.classList.add('open');
+          hint.textContent = '密码正确';
+          hint.style.color = '#d15b88';
+        }else{
+          hint.textContent = '密码不对';
+          hint.style.color = '#c7527d';
+        }
+      });
+
+      input.addEventListener('keydown', (e) => {
+        e.stopPropagation();
+        if(e.key === 'Enter'){
+          btn.click();
+        }
+      });
+    });
+
+    const playlist = [
+      { src: '音乐/和你 - 余佳运.mp3', label: '和你 - 余佳运' },
+      { src: '音乐/爱的华尔兹 - 俞灏明&郑爽.mp3', label: '爱的华尔兹 - 俞灏明&郑爽' },
+      { src: '音乐/汪苏泷_By2-有点甜.mp3', label: '有点甜 - 汪苏泷 / BY2' }
+    ];
+    let trackIndex = 0;
+
+    const musicBtn = document.getElementById('musicBtn');
+    const musicLabel = document.getElementById('musicLabel');
+    const trackLabel = document.getElementById('trackLabel');
+    const nextBtn = document.getElementById('nextBtn');
+    const bgm = document.getElementById('bgm');
+
+    function loadTrack(index, autoplay = false){
+      trackIndex = (index + playlist.length) % playlist.length;
+      const wasPlaying = !bgm.paused;
+      bgm.src = playlist[trackIndex].src;
+      trackLabel.textContent = playlist[trackIndex].label;
+      if(autoplay || wasPlaying){
+        bgm.play().then(syncMusicUi).catch(() => {
+          musicLabel.textContent = '播放我们的歌';
+        });
+      }else{
+        syncMusicUi();
+      }
+    }
+
+    function syncMusicUi(){
+      const playing = !bgm.paused;
+      musicBtn.classList.toggle('playing', playing);
+      musicLabel.textContent = playing ? '暂停我们的歌' : '播放我们的歌';
+      trackLabel.textContent = playlist[trackIndex].label;
+    }
+
+    musicBtn.addEventListener('click', async () => {
+      try{
+        if(!bgm.src) loadTrack(trackIndex, false);
+        if(bgm.paused){
+          await bgm.play();
+        }else{
+          bgm.pause();
+        }
+        syncMusicUi();
+      }catch(e){
+        musicLabel.textContent = '点我播放音乐';
+      }
+    });
+
+    nextBtn.addEventListener('click', () => {
+      loadTrack(trackIndex + 1, !bgm.paused);
+    });
+
+    bgm.addEventListener('play', syncMusicUi);
+    bgm.addEventListener('pause', syncMusicUi);
+    bgm.addEventListener('ended', () => {
+      loadTrack(trackIndex + 1, true);
+    });
+
+    loadTrack(0, false);
+
+    const eggBtn = document.getElementById('eggBtn');
+    const eggInline = document.getElementById('eggInline');
+    const eggModal = document.getElementById('eggModal');
+    const eggClose = document.getElementById('eggClose');
+    const voicePlayer = document.getElementById('voicePlayer');
+    const voiceButtons = Array.from(document.querySelectorAll('.voice-clue[data-voice]'));
+
+    function openEgg(){ eggModal.classList.add('show'); }
+    function closeEgg(){
+      eggModal.classList.remove('show');
+      voicePlayer.pause();
+      voiceButtons.forEach(btn => btn.classList.remove('playing'));
+    }
+
+    eggBtn.addEventListener('click', openEgg);
+    eggInline.addEventListener('click', openEgg);
+    eggClose.addEventListener('click', closeEgg);
+    eggModal.addEventListener('click', (e) => {
+      if(e.target === eggModal) closeEgg();
+    });
+
+    voiceButtons.forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const src = btn.getAttribute('data-voice');
+        const isCurrent = voicePlayer.getAttribute('src') === src;
+        const isPlaying = !voicePlayer.paused && isCurrent;
+
+        voiceButtons.forEach(b => b.classList.remove('playing'));
+
+        if(isPlaying){
+          voicePlayer.pause();
+          return;
+        }
+
+        bgm.pause();
+        voicePlayer.src = src;
+        try{
+          await voicePlayer.play();
+          btn.classList.add('playing');
+        }catch(e){}
+      });
+    });
+
+    voicePlayer.addEventListener('ended', () => {
+      voiceButtons.forEach(btn => btn.classList.remove('playing'));
+    });
+    voicePlayer.addEventListener('pause', () => {
+      if(voicePlayer.ended) return;
+      voiceButtons.forEach(btn => btn.classList.remove('playing'));
+    });
+  </script>
+</body>
+</html>
